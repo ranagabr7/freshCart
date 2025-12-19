@@ -1,8 +1,12 @@
 import React from "react";
 import WishListButton from "../../ui/WishListButton";
+import { formateCurrency } from "../../utils/healpers";
+import { HiMiniStar } from "react-icons/hi2";
+import { useNavigate } from "react-router";
 
 export default function ProductGrid({ data }) {
-  console.log(data);
+  const navigate = useNavigate();
+  // console.log(data);
 
   return (
     <div className="cards">
@@ -11,29 +15,32 @@ export default function ProductGrid({ data }) {
           key={product.id}
           className="relative w-full max-w-sm rounded-sm border border-gray-200 bg-white px-2 shadow-sm transition-colors duration-1000 hover:border-green-500"
         >
-          <WishListButton />
-          <div>
+          <WishListButton productId={product.id} />
+          <div onClick={() => navigate(`/product/${product.id}`)}>
             <div>
-              <img src="" alt="img" />
+              <img
+                src={product?.imageCover}
+                alt={product.title.split(" ").slice(0, 4).join(" ")}
+              />
             </div>
             <div>
               <div>
-                <h3 className="text-sm font-semibold tracking-tight text-gray-700">
-                  {/* {product.title.split(" ").slice(0, 2).join(" ")} */}
-                  Product Title
+                <h3 className="text-sm font-semibold tracking-tight mt-4 text-gray-600">
+                  {product.title.split(" ").slice(0, 3).join(" ")}
                 </h3>
               </div>
               {/* rating and price */}
-              <div className="mt-4 flex w-full items-center justify-between gap-2">
+              <div className="mt-4 flex w-full items-center space-x-2 justify-evenly gap-2">
                 <div className="flex items-center">
-                  <span className="rounded-sm bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-[var(--main-color)]">
-                    {/* {product.ratingsAverage} */}
-                    rating
+                  <span className="flex items-center justify-center space-x-1 rounded-sm bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-[var(--main-color)]">
+                    <span>
+                      <HiMiniStar />
+                    </span>
+                    <span> {product.ratingsAverage}</span>
                   </span>
                 </div>
-                <span className="text-lg font-bold text-gray-700">
-                  {/* {formateCurrency(product.price)} */}
-                  100$
+                <span className="text-lg font-semibold text-gray-600">
+                  {formateCurrency(product.price)}
                 </span>
               </div>
             </div>

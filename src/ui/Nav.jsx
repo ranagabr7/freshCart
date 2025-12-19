@@ -3,8 +3,10 @@ import Logo from "./Logo";
 import { NavLink } from "react-router";
 import AuthIcon from "./AuthIcon";
 import { HiBars4 } from "react-icons/hi2";
+import { useSelector } from "react-redux";
 
 export default function Nav() {
+  const { token } = useSelector((state) => state.auth);
   const [isOpen, setisOpen] = useState(false);
   function handleOpen() {
     setisOpen((open) => !open);
@@ -35,7 +37,7 @@ export default function Nav() {
           <ul className="bg-gray-50 w-full rtl:space-x-reverse mt-4 flex flex-col rounded-lg border border-gray-100 p-4 font-medium md:mt-0 md:flex-row md:space-x-8 md:border-0 md:bg-white md:p-0">
             <li className="py-3 md:py-0">
               <NavLink
-                to="/Products"
+                to="/products"
                 className={`${(isActive) => (isActive ? "active" : "")}`}
               >
                 Products
@@ -44,31 +46,33 @@ export default function Nav() {
 
             <li className="py-3 md:py-0">
               <NavLink
-                to="/categoris"
+                to="/categories"
                 className={`${(isActive) => (isActive ? "active" : "")}`}
               >
                 Categories
               </NavLink>
             </li>
-            <>
-              <li className="py-3 md:py-0">
-                <NavLink
-                  to="/wishlist"
-                  className={`${(isActive) => (isActive ? "active" : "")}`}
-                >
-                  Wishlist
-                </NavLink>
-              </li>
-              <li className="py-3 md:py-0">
-                <NavLink
-                  to="/cart"
-                  className={`${(isActive) => (isActive ? "active" : "")}
+            {token && (
+              <>
+                <li className="py-3 md:py-0">
+                  <NavLink
+                    to="/wishlist"
+                    className={`${(isActive) => (isActive ? "active" : "")}`}
+                  >
+                    Wishlist
+                  </NavLink>
+                </li>
+                <li className="py-3 md:py-0">
+                  <NavLink
+                    to="/cart"
+                    className={`${(isActive) => (isActive ? "active" : "")}
                 `}
-                >
-                  Cart
-                </NavLink>
-              </li>
-            </>
+                  >
+                    Cart
+                  </NavLink>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { getAllProducts } from "./ProductsSlice";
 import Spinner from "../../ui/Spinner";
 
 export default function Products() {
-  const { products, status, error } = useSelector((state) => state.products);
+  const { products, status} = useSelector((state) => state.products);
   const { data } = products;
 
   const dispatch = useDispatch();
@@ -22,7 +22,7 @@ export default function Products() {
   }
   return (
     <div>
-      <div className="flex flex-col md:flex-row items-center px-5 md:justify-between">
+      <div className="flex flex-col md:flex-row items-center px-5 md:justify-evenly">
         <Sortby />
         <Search />
       </div>

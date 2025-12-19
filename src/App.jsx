@@ -10,6 +10,8 @@ import { RouterProvider } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import CatigoriesPage from "./pages/CatigoriesPage";
+import ProductPage from "./pages/ProductPage";
+import ProtectedRoute from "./ui/ProtectedRoute";
 
 export default function App() {
   const router = createBrowserRouter([
@@ -19,12 +21,25 @@ export default function App() {
       children: [
         { index: true, element: <ProductsPage /> },
         { path: "/products", element: <ProductsPage /> },
+        { path: "/product/:id", element: <ProductPage /> },
         {
           path: "/wishlist",
-          element: <WishListPage />,
+
+          element: (
+            <ProtectedRoute>
+              <WishListPage />
+            </ProtectedRoute>
+          ),
         },
         { path: "/categories", element: <CatigoriesPage /> },
-        { path: "/cart", element: <CartPage /> },
+        {
+          path: "/cart",
+          element: (
+            <ProtectedRoute>
+              <CartPage />
+            </ProtectedRoute>
+          ),
+        },
         { path: "/login", element: <LoginPage /> },
         { path: "/signup", element: <SignupPage /> },
         { path: "*", element: <ErrorPage /> },
