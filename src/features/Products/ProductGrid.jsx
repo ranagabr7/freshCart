@@ -3,8 +3,6 @@ import WishListButton from "../../ui/WishListButton";
 import { formateCurrency } from "../../utils/healpers";
 import { HiMiniStar } from "react-icons/hi2";
 import { useNavigate } from "react-router";
-
-import SpinnerMini from "../../ui/SpinnerMini";
 export default function ProductGrid({ data, handleAddProduct }) {
   const navigate = useNavigate();
   function onAddProduct(id) {

@@ -1,6 +1,5 @@
 import React from "react";
-import Sortby from "../ui/Sortby";
-import Search from "../ui/Search";
+
 import Products from "../features/Products/Products";
 
 export default function ProductsPage() {
