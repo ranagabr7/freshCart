@@ -30,7 +30,6 @@ export default function Products() {
   }
   return (
     <div>
-      <div className="flex flex-col md:flex-row items-center px-5 md:justify-evenly"></div>
       <ProductGrid data={data} handleAddProduct={handleAddProduct} />
     </div>
   );

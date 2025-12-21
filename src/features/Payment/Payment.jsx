@@ -13,11 +13,8 @@ export default function Payment() {
   const navigate = useNavigate();
   const { status } = useSelector((state) => state.payment);
   const isPayment = status === "loading";
-  const { cartId, numOfItems } = useSelector((state) => state.cart);
-  //   console.log("cartid", cartId);
-
+  const { cartId } = useSelector((state) => state.cart);
   const dispatch = useDispatch();
-
   const paymentSchema = z.object({
     details: z
       .string({ message: "Details must be string" })
@@ -65,14 +62,14 @@ export default function Payment() {
     if (status === "succeeded") {
       toast.success("Successful payment");
       reset();
-      dispatch(getLoggedUser())
+      dispatch(getLoggedUser());
       navigate("/");
     }
 
     if (status === "failed") {
       toast.error("Payment failed");
     }
-  }, [status, reset]);
+  }, [status, reset, navigate, dispatch]);
   return (
     <form
       className="flex flex-col bg-white px-[40px] py-[20px]"
