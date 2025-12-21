@@ -12,6 +12,7 @@ import SignupPage from "./pages/SignupPage";
 import CatigoriesPage from "./pages/CatigoriesPage";
 import ProductPage from "./pages/ProductPage";
 import ProtectedRoute from "./ui/ProtectedRoute";
+import PaymentPage from "./pages/PaymentPage";
 
 export default function App() {
   const router = createBrowserRouter([
@@ -28,6 +29,15 @@ export default function App() {
           element: (
             <ProtectedRoute>
               <WishListPage />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "/payment/:id",
+
+          element: (
+            <ProtectedRoute>
+              <PaymentPage />
             </ProtectedRoute>
           ),
         },

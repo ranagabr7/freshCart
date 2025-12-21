@@ -3,10 +3,17 @@ import WishListButton from "../../ui/WishListButton";
 import { formateCurrency } from "../../utils/healpers";
 import { HiMiniStar } from "react-icons/hi2";
 import { useNavigate } from "react-router";
-
-export default function ProductGrid({ data }) {
+import { useDispatch, useSelector } from "react-redux";
+import SpinnerMini from "../../ui/SpinnerMini";
+export default function ProductGrid({ data, handleAddProduct }) {
   const navigate = useNavigate();
-  // console.log(data);
+  function onAddProduct(id) {
+    try {
+      handleAddProduct(id);
+    } catch (error) {
+      console.error("Error adding product to cart:", error);
+    }
+  }
 
   return (
     <div className="cards">
@@ -46,10 +53,11 @@ export default function ProductGrid({ data }) {
             </div>
           </div>
           <button
+            onClick={() => onAddProduct(product.id)}
             type="button"
             className="mt-3 mb-2 w-full rounded-lg bg-[var(--main-color)] px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-green-700 focus:ring-0 focus:ring-green-300 focus:outline-none"
           >
-            Add To Cart
+            Add to cart
           </button>
         </div>
       ))}

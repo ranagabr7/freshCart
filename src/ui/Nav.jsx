@@ -7,6 +7,9 @@ import { useSelector } from "react-redux";
 
 export default function Nav() {
   const { token } = useSelector((state) => state.auth);
+  const { numOfItems } = useSelector((state) => state.cart);
+
+
   const [isOpen, setisOpen] = useState(false);
   function handleOpen() {
     setisOpen((open) => !open);
@@ -62,13 +65,16 @@ export default function Nav() {
                     Wishlist
                   </NavLink>
                 </li>
-                <li className="py-3 md:py-0">
+                <li className="relative  py-3 md:py-0">
                   <NavLink
                     to="/cart"
                     className={`${(isActive) => (isActive ? "active" : "")}
                 `}
                   >
                     Cart
+                    <div className="absolute top-0 left-8 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-red-500 text-xs font-bold text-white md:-end-3 md:-top-2">
+                      {numOfItems}
+                    </div>
                   </NavLink>
                 </li>
               </>

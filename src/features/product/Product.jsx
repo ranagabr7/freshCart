@@ -6,12 +6,26 @@ import { useDispatch, useSelector } from "react-redux";
 import { getProductById } from "./productSlice";
 import WishListButton from "../../ui/WishListButton";
 import Spinner from "../../ui/Spinner";
+import { addToCart } from "../cart/cartSlice";
+import toast from "react-hot-toast";
+import SpinnerMini from "../../ui/SpinnerMini";
 
 export default function Product() {
   const { id } = useParams();
   const { product, status } = useSelector((state) => state.product);
+  const { status: cartStatus } = useSelector((state) => state.cart);
+  const isCartStatusLoading = cartStatus === "loading";
+
   const dispatch = useDispatch();
-  //   console.log(product);
+  async function handleAddProduct(id) {
+    const { payload: data } = await dispatch(addToCart(id));
+
+    if (data) {
+      toast.success(data.message);
+    } else {
+      toast.error("Faild add to cart");
+    }
+  }
   useEffect(
     function () {
       dispatch(getProductById(id));
@@ -62,11 +76,11 @@ export default function Product() {
             {/* cart */}
             <div className="mt-20">
               <button
-                // onClick={handleAddProduct}
+                onClick={() => handleAddProduct(id)}
                 type="button"
                 className="mb-3 w-full cursor-pointer rounded-lg bg-[var(--main-color)] px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-green-700 focus:ring-0 focus:ring-green-300 focus:outline-none"
               >
-                Add to cart
+                {isCartStatusLoading ? <SpinnerMini /> : "Add to cart"}
               </button>
             </div>
           </div>

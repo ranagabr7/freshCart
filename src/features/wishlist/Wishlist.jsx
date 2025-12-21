@@ -4,12 +4,21 @@ import { getAllWishlist } from "./wishlistSlice";
 import { formateCurrency } from "../../utils/healpers";
 import Spinner from "../../ui/Spinner";
 import WishListButton from "../../ui/WishListButton";
+import { addToCart } from "../cart/cartSlice";
+import toast from "react-hot-toast";
 
 export default function Wishlist() {
   const dispatch = useDispatch();
   const { data, status } = useSelector((state) => state.wishlist);
-  //   console.log(x);
-  //   console.log(data);
+  function handleAddProduct(id) {
+    try {
+      dispatch(addToCart(id));
+      toast.success("Product added to cart");
+    } catch (error) {
+      toast.error("Failed to add product to cart");
+      console.error("Error adding product to cart:", error);
+    }
+  }
 
   useEffect(
     function () {
@@ -43,14 +52,18 @@ export default function Wishlist() {
                 <img
                   className="w-full rounded-t-lg p-3"
                   src={product?.imageCover}
-                  alt={product?.name}
+                  alt={
+                    product?.name || product?.title
+                      ? product?.title.split(" ").slice(0, 2).join(" ")
+                      : ""
+                  }
                 />
               </div>
               {/* head content */}
               <div className="px-4 pb-3">
                 <div>
                   {product?.title
-                    ? product.title.split(" ").slice(0, 2).join(" ")
+                    ? product?.title.split(" ").slice(0, 2).join(" ")
                     : ""}
                 </div>
                 {/* rating and price */}
@@ -67,11 +80,10 @@ export default function Wishlist() {
               </div>
             </div>
             <button
-              //   onClick={() => handleAddProduct(product.id)}
+              onClick={() => handleAddProduct(product.id)}
               type="button"
               className="mt-3 mb-2 w-full rounded-lg bg-[var(--main-color)] px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-green-700 focus:ring-0 focus:ring-green-300 focus:outline-none"
             >
-              {/* {isAdding === product.id ? <SpinnerMini /> : "Add to cart"} */}
               Add to cart
             </button>
           </div>
