@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import ProductGrid from "./ProductGrid";
-import Sortby from "../../ui/Sortby";
-import Search from "../../ui/Search";
+
 import { useDispatch, useSelector } from "react-redux";
 import { getAllProducts } from "./ProductsSlice";
 import Spinner from "../../ui/Spinner";

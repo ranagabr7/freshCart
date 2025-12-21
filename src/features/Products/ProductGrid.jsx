@@ -3,11 +3,12 @@ import WishListButton from "../../ui/WishListButton";
 import { formateCurrency } from "../../utils/healpers";
 import { HiMiniStar } from "react-icons/hi2";
 import { useNavigate } from "react-router";
-import { useDispatch, useSelector } from "react-redux";
+
 import SpinnerMini from "../../ui/SpinnerMini";
 export default function ProductGrid({ data, handleAddProduct }) {
   const navigate = useNavigate();
   function onAddProduct(id) {
+    if (!handleAddProduct) return;
     try {
       handleAddProduct(id);
     } catch (error) {
