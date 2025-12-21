@@ -5,7 +5,6 @@ import { getAllProducts } from "./ProductsSlice";
 import Spinner from "../../ui/Spinner";
 import { addToCart } from "../cart/cartSlice";
 import toast from "react-hot-toast";
-
 export default function Products() {
   const { products, status } = useSelector((state) => state.products);
   const { data } = products;
