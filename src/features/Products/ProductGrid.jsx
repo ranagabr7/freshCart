@@ -1,4 +1,3 @@
-import React from "react";
 import WishListButton from "../../ui/WishListButton";
 import { formateCurrency } from "../../utils/healpers";
 import { HiMiniStar } from "react-icons/hi2";
