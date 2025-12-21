@@ -44,7 +44,6 @@ export default function Payment() {
     reValidateMode: "onChange",
     resolver: zodResolver(paymentSchema),
   });
-
   function onSubmit(data) {
     if (!cartId) {
       toast.error("Cart is empty");
