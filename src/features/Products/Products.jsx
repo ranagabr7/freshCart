@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import ProductGrid from "./ProductGrid";
-
 import { useDispatch, useSelector } from "react-redux";
 import { getAllProducts } from "./ProductsSlice";
 import Spinner from "../../ui/Spinner";
