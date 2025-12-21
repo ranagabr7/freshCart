@@ -7,13 +7,14 @@ import { cashPayment } from "./paymentSlice";
 import SpinnerMini from "../../ui/SpinnerMini";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import { getLoggedUser } from "../cart/cartSlice";
 
 export default function Payment() {
-    const navigate=useNavigate()
+  const navigate = useNavigate();
   const { status } = useSelector((state) => state.payment);
   const isPayment = status === "loading";
-  const { cartId } = useSelector((state) => state.cart);
-//   console.log("cartid", cartId);
+  const { cartId, numOfItems } = useSelector((state) => state.cart);
+  //   console.log("cartid", cartId);
 
   const dispatch = useDispatch();
 
@@ -64,7 +65,8 @@ export default function Payment() {
     if (status === "succeeded") {
       toast.success("Successful payment");
       reset();
-      navigate("/")
+      dispatch(getLoggedUser())
+      navigate("/");
     }
 
     if (status === "failed") {

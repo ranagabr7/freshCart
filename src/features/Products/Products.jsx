@@ -6,8 +6,9 @@ import Spinner from "../../ui/Spinner";
 import { addToCart } from "../cart/cartSlice";
 import toast from "react-hot-toast";
 export default function Products() {
-  const { products, status } = useSelector((state) => state.products);
-  const { data } = products;
+  const { products = {}, status } = useSelector((state) => state.products);
+  const data = products?.data || [];
+  // const { data } = products;
   const dispatch = useDispatch();
   async function handleAddProduct(id) {
     // const { payload: data } = await dispatch(addToCart(id));
@@ -29,10 +30,7 @@ export default function Products() {
   }
   return (
     <div>
-      <div className="flex flex-col md:flex-row items-center px-5 md:justify-evenly">
-        {/* <Sortby />
-        <Search /> */}
-      </div>
+      <div className="flex flex-col md:flex-row items-center px-5 md:justify-evenly"></div>
       <ProductGrid data={data} handleAddProduct={handleAddProduct} />
     </div>
   );
