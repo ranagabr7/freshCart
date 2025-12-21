@@ -10,10 +10,10 @@ export default function Products() {
   const { data } = products;
   const dispatch = useDispatch();
   async function handleAddProduct(id) {
-    const { payload: data } = await dispatch(addToCart(id));
-
-    if (data) {
-      toast.success(data.message);
+    // const { payload: data } = await dispatch(addToCart(id));
+    const res = await dispatch(addToCart(id));
+    if (res?.payload?.message) {
+      toast.success(res.payload.message);
     } else {
       toast.error("Faild add to cart");
     }
