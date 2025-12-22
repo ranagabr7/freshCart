@@ -4,11 +4,9 @@ import OrderSummary from "./OrderSummary";
 import { useDispatch, useSelector } from "react-redux";
 import { getLoggedUser } from "./cartSlice";
 import Spinner from "../../ui/Spinner";
-
 export default function Cart() {
   const dispatch = useDispatch();
   const { products, status } = useSelector((state) => state.cart);
-
   useEffect(
     function () {
       dispatch(getLoggedUser());
