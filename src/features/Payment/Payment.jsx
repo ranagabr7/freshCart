@@ -8,7 +8,6 @@ import SpinnerMini from "../../ui/SpinnerMini";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
 import { getLoggedUser } from "../cart/cartSlice";
-
 export default function Payment() {
   const navigate = useNavigate();
   const { status } = useSelector((state) => state.payment);
