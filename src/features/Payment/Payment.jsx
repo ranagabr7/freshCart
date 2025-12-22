@@ -54,7 +54,6 @@ export default function Payment() {
         ...data,
       },
     };
-    console.log(allData);
     dispatch(cashPayment({ cartId, values: allData }));
   }
   useEffect(() => {
